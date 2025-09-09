@@ -10,13 +10,16 @@ return [
 		'version' => '6.0',
 		'dependencies' => [],
 	],
-	'bootstrap' => Videos::class,
+	'bootstrap' => Videos\Bootstrap::class,
 	'entities' => [
 		[
 			'type' => 'object',
 			'subtype' => 'videos',
+			'class' => 'Videos',
 			'capabilities' => [
+				'commentable' => true,
 				'searchable' => true,
+				'likable' => true,
 			],
 		],
 	],
@@ -121,4 +124,9 @@ return [
 			'context' => ['dashboard', 'profile', 'main', 'index'],
 		],
 	],
+	'register' => [
+			'menu:site' => [
+				'Videos\Menus\Site::register' => [],
+			],
+		],
 ];

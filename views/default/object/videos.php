@@ -11,7 +11,7 @@ $mobile = $detect->isMobile();
 $full = elgg_extract('full_view', $vars, FALSE);
 $video = elgg_extract('entity', $vars, FALSE);
 
-if (!$video instanceof \ElggObject) {
+if (!$video instanceof \Videos) {
 	return;
 }
 

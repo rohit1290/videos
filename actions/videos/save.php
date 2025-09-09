@@ -26,8 +26,7 @@ if (!$title || !$video_url) {
 }
 
 if ($guid == 0) {
-		$video = new ElggObject;
-		$video->setSubtype('videos');
+		$video = new Videos;
 		$video->container_guid = (int)get_input('container_guid', elgg_get_logged_in_user_guid());
 		$video->owner_guid = (int)elgg_get_logged_in_user_guid();
 		$video->variant = $action_type;
