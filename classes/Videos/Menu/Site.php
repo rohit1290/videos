@@ -16,7 +16,7 @@ class Site {
 		$return = $event->getValue();
 		$return[] = \ElggMenuItem::factory([
       "name" => "videos",
-      "icon" => 'video-camera'
+      "icon" => 'video-camera',
       "text" => elgg_echo('videos'),
       "href" => elgg_get_site_url() . 'videos/all',
 		]);
