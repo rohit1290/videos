@@ -31,9 +31,11 @@ class Google_Utils {
   }
 
   public static function urlSafeB64Decode($b64) {
-    $b64 = str_replace(array('-', '_'),
-                       array('+', '/'),
-                       $b64);
+    $b64 = str_replace(['-', '_'], ['+', '/'], $b64);
+    $padding = 4 - (strlen($b64) % 4);
+    if ($padding < 4) {
+      $b64 .= str_repeat('=', $padding);
+    }
     return base64_decode($b64);
   }
 
@@ -55,7 +57,7 @@ class Google_Utils {
     $strlenVar = strlen($str);
     $d = $ret = 0;
     for ($count = 0; $count < $strlenVar; ++ $count) {
-      $ordinalValue = ord($str{$ret});
+      $ordinalValue = ord($str[$ret]);
       switch (true) {
         case (($ordinalValue >= 0x20) && ($ordinalValue <= 0x7F)):
           // characters U-00000000 - U-0000007F (same as ASCII)
