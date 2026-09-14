@@ -1,5 +1,5 @@
 {
-	"name": "videos",
+	"name": "rohit1290/videos",
 	"description": "Adds the ability for users to search/ upload/embed videos to elgg sites. Uploaded videos must be hosted on Youtube.com or Facebook.",
 	"homepage": "http://www.campuskarma.in/",
 	"type": "elgg-plugin",
@@ -11,5 +11,8 @@
 	},
 	"conflict": {
 		"elgg/elgg": "<6.0"
+	},
+	"require": {
+		"mobiledetect/mobiledetectlib": "^4.11"
 	}
 }

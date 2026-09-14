@@ -1,8 +1,7 @@
 <?php
-require_once __DIR__ . '/vendors/MobileDetect.php';
+require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/lib/videos.php';
 require_once __DIR__ . '/lib/embed_video.php';
-require_once __DIR__ . '/lib/events.php';
 
 return [
 	'plugin' => [
@@ -10,7 +9,12 @@ return [
 		'version' => '6.0',
 		'dependencies' => [],
 	],
-	'bootstrap' => Videos\Bootstrap::class,
+	'settings' => [
+		'video_width_river' => '70',
+		'video_width_summary' => '130',
+		'video_width_full' => '450',
+		'video_width_full_mob' => '280',
+	],
 	'entities' => [
 		[
 			'type' => 'object',
@@ -124,9 +128,44 @@ return [
 			'context' => ['dashboard', 'profile', 'main', 'index'],
 		],
 	],
-	'register' => [
+	'view_extensions' => [
+		'page/elements/sidebar' => [
+			'page/elements/search' => [],
+		],
+	],
+	'events' => [
+		'register' => [
 			'menu:site' => [
-				'Videos\Menus\Site::register' => [],
+				'\Videos\Site\Menus::Site' => [],
+			],
+			'menu:owner_block' => [
+				'\Videos\Site\Menus::OwnerBlock' => [],
+			],
+			'menu:page' => [
+				'\Videos\Site\Menus::Page' => [],
+			],
+			'menu:entity' => [
+				'\Videos\Site\Menus::Entity' => [],
 			],
 		],
+		'notify:entity:message' => [
+			'object' => [
+				'\Videos\Site\Events::NotifyMessage' => [],
+			],
+		],
+		'view' => [
+			'output/longtext' => [
+				'\Videos\Site\Events::ViewFilter' => [],
+			],
+			'output/plaintext' => [
+				'\Videos\Site\Events::ViewFilter' => [],
+			],
+		],
+	],
+	'group_tools' => [
+		'videos' => [
+			'default_on' => true,
+  		'label' => elgg_echo('videos:enablevideos'),
+		],
+	],
 ];
