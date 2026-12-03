@@ -7,16 +7,11 @@
  */
 
 // set default value
-if (!isset($vars['entity']->max_display)) {
-	$vars['entity']->max_display = 4;
-}
-
+$widget = elgg_extract('entity', $vars);
 echo elgg_view_field([
 	'#type' => 'select',
 	'name' => 'params[max_display]',
-	'value' => $vars['entity']->max_display,
-	'options' => array(1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
-	"#label" => elgg_echo('videos:numbertodisplay'),
+	'value' => (int) ($widget->max_display ?? 4),
+	'options_values' => array_combine(range(1, 10), range(1, 10)),
+	'#label' => elgg_echo('videos:numbertodisplay'),
 ]);
-
-?>

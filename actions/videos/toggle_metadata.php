@@ -1,39 +1,15 @@
 <?php
 
-        elgg_gatekeeper();
-
-        $guid = (int) get_input("guid");
-        $metadata = get_input("metadata");
-
-	$video = get_entity($guid);
-
-        if(!empty($guid) && !empty($metadata)){
-                if(($entity = get_entity($guid)) && $entity->canEdit()){
-                        if($entity->getSubtype === "videos"){
-			   if(elgg_is_admin_logged_in()){
-                                $old = $entity->$metadata;
-
-                                if(empty($entity->$metadata)){
-                                        $entity->$metadata = true;
-                                } else {
-                                        unset($entity->$metadata);
-                                }
-
-                                if($old != $entity->$metadata){
-                                        elgg_ok_response('', elgg_echo("videos:action:toggle_metadata:success"));
-                                } else {
-                                        elgg_error_response(elgg_echo("videos:action:toggle_metadata:error"));
-                                }
-                        } else {
-                                elgg_error_response(elgg_echo("InvalidClassException:NotValidElggStar", array($guid, "Videos")));
-                        }
-                } else {
-                        //elgg_error_response(elgg_echo("InvalidParameterException:GUIDNotFound", array($guid)));
-                        elgg_error_response(elgg_echo("professional:onlyowncontent", array($guid)));
-                }
-        } else {
-                elgg_error_response(elgg_echo("InvalidParameterException:MissingParameter"));
-        }
+$video = get_entity((int) get_input('guid'));
+if (!$video instanceof \Videos || !$video->canEdit() || get_input('metadata') !== 'featured') {
+	//elgg_error_response(elgg_echo("InvalidParameterException:GUIDNotFound", array($guid)));
+	return elgg_error_response(elgg_echo('videos:action:toggle_metadata:error'));
 }
-        return elgg_redirect_response(REFERRER);
 
+$featured = empty($video->featured);
+$video->featured = $featured;
+if (!$video->save()) {
+	return elgg_error_response(elgg_echo('videos:action:toggle_metadata:error'));
+}
+
+return elgg_ok_response('', elgg_echo('videos:action:toggle_metadata:success'), REFERRER);

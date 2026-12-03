@@ -7,7 +7,7 @@ elgg_register_title_button('add', 'object', 'videos');
 
 elgg_push_collection_breadcrumbs('object', 'videos', $group);
 
-$title = elgg_echo('videos:owner', [$group->getDisplayName()]);
+$title = elgg_echo('videos:this:group', [$group->getDisplayName()]);
 
 $offset = (int)get_input('offset', 0);
 $content = elgg_list_entities([
@@ -23,10 +23,7 @@ $content = elgg_list_entities([
 
 echo elgg_view_page($title, [
 	'content' => $content,
-	'sidebar' => elgg_view('videos/sidebar', [
-		'page' => 'group',
-		'entity' => $group,
-	]),
+	'sidebar' => elgg_view('videos/sidebar'),
+	'filter' => elgg_view('videos/nav'),
 	'filter_id' => 'videos/group',
-	'filter_value' => ($group->guid == elgg_get_logged_in_user_guid()) ? 'mine' : "",
 ]);

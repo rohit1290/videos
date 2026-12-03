@@ -2,56 +2,23 @@
 /**
  * Videos navigation
  */
-if(!elgg_is_logged_in()){
-$tabs = array(
-         'all' => array(
-                'text' => elgg_echo('all'),
-                'href' => "videos/all",
-         ),
-         'featured' => array(
-                'text' => elgg_echo('videos:featured'),
-                'href' => "videos/featured",
-         ),
-         'mostviewed' => array(
-                'text' => elgg_echo('videos:mostviewed'),
-                'href' => "videos/mostviewed",
-         ),
-         'playlist' => array(
-                'text' => elgg_echo('youtube:playlist:tab'),
-                'href' => "videos/playlist",
-         ),
-   );
-
-}else{
-
+$tabs = [
+	'all' => ['text' => elgg_echo('all'), 'href' => elgg_generate_url('collection:object:videos:all')],
+];
 $user = elgg_get_logged_in_user_entity();
-
-$tabs = array(
-         'all' => array(
-                'text' => elgg_echo('all'),
-                'href' => "videos/all",
-         ),
-	'mine' => array(
-                'text' => elgg_echo('mine'),
-                'href' => "videos/owner/{$user->username}",
-                ),
-	'friends'  => array(
-                'text' => elgg_echo('friends'),
-                'href' => "videos/friends/{$user->username}",
-                ),
-        'featured' => array(
-                'text' => elgg_echo('videos:featured'),
-                'href' => "videos/featured",
-         ),
-         'mostviewed' => array(
-                'text' => elgg_echo('videos:mostviewed'),
-                'href' => "videos/mostviewed",
-         ),
-         'playlist' => array(
-                'text' => elgg_echo('youtube:playlist:tab'),
-                'href' => "videos/playlist",
-         ),
-   );
+if ($user) {
+	$params = ['username' => $user->username];
+	$tabs['mine'] = ['text' => elgg_echo('mine'), 'href' => elgg_generate_url('collection:object:videos:owner', $params)];
+	if (elgg_is_active_plugin('friends')) {
+		$tabs['friends'] = ['text' => elgg_echo('friends'), 'href' => elgg_generate_url('collection:object:videos:friends', $params)];
+	}
+}
+foreach (['featured', 'mostviewed', 'popular'] as $tab) {
+	$tabs[$tab] = ['text' => elgg_echo("videos:$tab"), 'href' => elgg_generate_url("$tab:object:videos")];
 }
 
-echo elgg_view('navigation/tabs', array('tabs' => $tabs));
+$selected = elgg_extract('selected', $vars);
+if (isset($tabs[$selected])) {
+	$tabs[$selected]['selected'] = true;
+}
+echo elgg_view('navigation/tabs', ['tabs' => $tabs]);

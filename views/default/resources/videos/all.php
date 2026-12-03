@@ -1,26 +1,19 @@
 <?php
-elgg_push_breadcrumb('object', 'videos');
 
+$title = elgg_echo('videos:everyone');
+elgg_push_breadcrumb($title);
 elgg_register_title_button('add', 'object', 'videos');
 
-$offset = (int)get_input('offset', 0);
-$content = elgg_list_entities(array(
+$content = elgg_list_entities([
 	'type' => 'object',
 	'subtype' => 'videos',
 	'limit' => 10,
-	'offset' => $offset,
 	'full_view' => false,
-	'view_toggle_type' => false
-));
+	'no_results' => elgg_echo('videos:none'),
+]);
 
-$title = elgg_echo('videos:everyone');
-
-$body = elgg_view_layout('default', array(
-	'filter_context' => 'all',
+echo elgg_view_page($title, [
 	'content' => $content,
-	'title' => $title,
-	'filter_override' => elgg_view('videos/nav', array('selected' => elgg_extract('page',$vars))),
+	'filter' => elgg_view('videos/nav', ['selected' => 'all']),
 	'sidebar' => elgg_view('videos/sidebar'),
-));
-
-echo elgg_view_page($title, $body);
+]);

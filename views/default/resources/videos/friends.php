@@ -1,35 +1,23 @@
 <?php
+
 $owner = elgg_get_page_owner_entity();
-
 elgg_push_collection_breadcrumbs('object', 'videos', $owner, true);
-
+$title = elgg_echo('videos:friends');
 elgg_register_title_button('add', 'object', 'videos');
 
-$title = elgg_echo('videos:friends');
+$content = elgg_list_entities([
+	'type' => 'object',
+	'subtype' => 'videos',
+	'limit' => 10,
+	'full_view' => false,
+	'no_results' => elgg_echo('videos:none'),
+	'relationship' => 'friend',
+	'relationship_guid' => $owner->guid,
+	'relationship_join_on' => 'container_guid',
+]);
 
-$content = elgg_list_entities_from_relationship(array(
-        'type' => 'object',
-        'subtype' => 'videos',
-        'full_view' => false,
-        'relationship' => 'friend',
-        'relationship_guid' => $page_owner->guid,
-        'relationship_join_on' => 'container_guid',
-        'no_results' => elgg_echo('videos:none'),
-        'preload_owners' => true,
-));
-
-
-if (!$content) {
-	$content = elgg_echo('videos:none');
-}
-
-$params = array(
-	'filter_context' => 'friends',
+echo elgg_view_page($title, [
 	'content' => $content,
-	'filter_override' => elgg_view('videos/nav', array('selected' => $vars['page'])),
-	'title' => $title,
-);
-
-$body = elgg_view_layout('default', $params);
-
-echo elgg_view_page($title, $body);
+	'filter' => elgg_view('videos/nav', ['selected' => $owner->guid === elgg_get_logged_in_user_guid() ? 'friends' : null]),
+	'sidebar' => elgg_view('videos/sidebar'),
+]);

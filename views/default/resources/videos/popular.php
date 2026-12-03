@@ -4,38 +4,24 @@
  *	Licence : GNU2
  */
 
-elgg_push_breadcrumb(elgg_echo('videos:mostviewed'));
 
+$title = elgg_echo('videos:popular');
+elgg_push_breadcrumb($title);
 elgg_register_title_button('add', 'object', 'videos');
 
-$offset = (int)get_input('offset', 0);
-
-$options = array(
+$content = elgg_list_entities([
 	'type' => 'object',
 	'subtype' => 'videos',
 	'limit' => 10,
-	'offset' => $offset,
 	'full_view' => false,
-	'view_toggle_type' => false,
-	'pagination' => TRUE,
-	'calculation' => 'count',
-	'order_by' => 'annotation_calculation desc',
+	'no_results' => elgg_echo('videos:none'),
 	'annotation_names' => 'likes',
-	'annotation_values' => 'likes',
-);
+	'annotation_sort_by_calculation' => 'count',
+	'annotation_sort_by_direction' => 'DESC',
+]);
 
- 
-
-$content = elgg_list_entities_from_annotation_calculation($options);
-
-$title = elgg_echo('videos:popular');
-
-$body = elgg_view_layout('default', array(
-	'filter_context' => 'Most Viewed',
+echo elgg_view_page($title, [
 	'content' => $content,
-	'title' => $title,
-	'filter_override' => elgg_view('videos/nav', array('selected' => $vars['page'])),
+	'filter' => elgg_view('videos/nav', ['selected' => 'popular']),
 	'sidebar' => elgg_view('videos/sidebar'),
-));
-
-echo elgg_view_page($title, $body);
+]);

@@ -16,7 +16,7 @@ echo elgg_view_field([
    'value' => $title,
 ]);
 echo elgg_view_field([
-   '#type' => 'text',
+   '#type' => 'url',
    '#label' => elgg_echo('videos:embedurl'),
    'required' => true,
    'name' => 'video_url',
@@ -45,6 +45,9 @@ echo elgg_view_field([
    '#label' => elgg_echo('access'),
    'name' => 'access_id',
    'value' => $access_id,
+   'entity_type' => 'object',
+   'entity_subtype' => 'videos',
+   'container_guid' => (int) $container_guid,
 ]);
 
 echo elgg_view_field([
@@ -63,6 +66,3 @@ echo elgg_view_field([
 	'#type' => 'submit',
 	'text' => elgg_echo("save"),
 ]);
-
-
-?>

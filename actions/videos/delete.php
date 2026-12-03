@@ -1,18 +1,20 @@
 <?php
-$guid = get_input('guid');
-$video = get_entity($guid);
 
-if ($video->getSubtype === 'videos' && $video->canEdit()) {
-	$container = $video->getContainerEntity();
-	if ($video->delete()) {
-		elgg_ok_response('', elgg_echo("videos:delete:success"));
-		if ($container instanceof ElggGroup) {
-			return elgg_redirect_response("videos/group/$container->guid/owner");
-		} else {
-			return elgg_redirect_response("videos/owner/$container->username");
-		}
-	}
+$video = get_entity((int) get_input('guid'));
+if (!$video instanceof \Videos || !$video->canEdit()) {
+	return elgg_error_response(elgg_echo('videos:delete:failed'));
 }
 
-elgg_error_response(elgg_echo("videos:delete:failed"));
-return elgg_redirect_response(REFERRER);
+$container = $video->getContainerEntity();
+$forward = elgg_generate_url('collection:object:videos:all');
+if ($container instanceof \ElggGroup) {
+	$forward = elgg_generate_url('collection:object:videos:group', ['guid' => $container->guid]);
+} elseif ($container instanceof \ElggUser) {
+	$forward = elgg_generate_url('collection:object:videos:owner', ['username' => $container->username]);
+}
+
+if (!$video->delete()) {
+	return elgg_error_response(elgg_echo('videos:delete:failed'));
+}
+
+return elgg_ok_response('', elgg_echo('videos:delete:success'), $forward);

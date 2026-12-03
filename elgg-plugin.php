@@ -30,7 +30,7 @@ return [
 	'actions' => [
 		'videos/save' => [],
 		'videos/delete' => [],
-		'videos/toggle_metadata' => [],
+		'videos/toggle_metadata' => ['access' => 'admin'],
 	],
 	'routes' => [
 		'default:object:videos' => [
@@ -84,12 +84,12 @@ return [
 			],
 		],
 		'view:object:videos' => [
-			'path' => '/videos/view/{guid}/{title}',
+			'path' => '/videos/view/{guid}/{title?}',
 			'resource' => 'videos/view',
 		],
 
 		'playlist:object:videos' => [
-			'path' => '/videos/playlist/{id}',
+			'path' => '/videos/playlist/{id?}',
 			'resource' => 'videos/playlist',
 		],
 		'read:object:videos' => [
@@ -97,19 +97,19 @@ return [
 			'resource' => 'videos/view',
 		],
 		'featured:object:videos' => [
-			'path' => '/videos/featured/{guid}',
+			'path' => '/videos/featured/{guid?}',
 			'resource' => 'videos/featured',
 		],
 		'youtube:object:videos' => [
-			'path' => '/videos/youtube/{guid}',
+			'path' => '/videos/youtube/{guid?}',
 			'resource' => 'videos/youtube',
 		],
 		'mostviewed:object:videos' => [
-			'path' => '/videos/mostviewed/{guid}',
+			'path' => '/videos/mostviewed/{guid?}',
 			'resource' => 'videos/mostviewed',
 		],
 		'popular:object:videos' => [
-			'path' => '/videos/popular/{guid}',
+			'path' => '/videos/popular/{guid?}',
 			'resource' => 'videos/popular',
 		],
 		'group_all:object:videos' => [
@@ -130,29 +130,22 @@ return [
 	],
 	'view_extensions' => [
 		'page/elements/sidebar' => [
-			'page/elements/search' => [],
+			'videos/search' => [],
 		],
 	],
 	'events' => [
 		'register' => [
 			'menu:site' => [
-				'\Videos\Site\Menus::Site' => [],
+				'\Videos\Site\Menu::Site' => [],
 			],
 			'menu:owner_block' => [
-				'\Videos\Site\Menus::OwnerBlock' => [],
-			],
-			'menu:page' => [
-				'\Videos\Site\Menus::Page' => [],
+				'\Videos\Site\Menu::OwnerBlock' => [],
 			],
 			'menu:entity' => [
-				'\Videos\Site\Menus::Entity' => [],
+				'\Videos\Site\Menu::Entity' => [],
 			],
 		],
-		'notify:entity:message' => [
-			'object' => [
-				'\Videos\Site\Events::NotifyMessage' => [],
-			],
-		],
+		// The legacy notify:entity:message event has no publisher in Elgg 7.
 		'view' => [
 			'output/longtext' => [
 				'\Videos\Site\Events::ViewFilter' => [],
@@ -165,7 +158,6 @@ return [
 	'group_tools' => [
 		'videos' => [
 			'default_on' => true,
-  		'label' => elgg_echo('videos:enablevideos'),
 		],
 	],
 ];

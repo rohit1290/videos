@@ -1,18 +1,19 @@
 <?php
-$page_owner = elgg_get_page_owner_entity();
 
-$title = elgg_echo('videos:add');
+$container = elgg_get_page_owner_entity();
+if (!$container->canWriteToContainer(0, 'object', 'videos')) {
+	throw new \Elgg\Exceptions\Http\EntityPermissionsException();
+}
+if ($container instanceof \ElggGroup) {
+	elgg_group_tool_gatekeeper('videos', $container->guid);
+}
+
+$title = elgg_echo('add:object:videos');
+elgg_push_collection_breadcrumbs('object', 'videos', $container);
 elgg_push_breadcrumb($title);
+
 // create form
-$form_vars = array();
-
-$vars = videos_prepare_form_vars();
-$content = elgg_view_form('videos/save', $form_vars, $vars);
-
-$body = elgg_view_layout('default', array(
-	'filter' => '',
-	'content' => $content,
-	'title' => $title,
-));
-
-echo elgg_view_page($title, $body);
+echo elgg_view_page($title, [
+	'filter' => false,
+	'content' => elgg_view_form('videos/save', [], videos_prepare_form_vars()),
+]);

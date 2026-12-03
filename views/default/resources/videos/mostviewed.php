@@ -1,32 +1,23 @@
 <?php
-elgg_push_breadcrumb(elgg_echo('videos:mostviewed'));
-
-elgg_register_title_button('add', 'object', 'videos');
-
-$offset = (int)get_input('offset', 0);
-
-
-$options = array(
-        'types' => 'object',
-        'subtypes' => 'videos',
-        'limit' => 10,
-        'annotation_names' => array('views_counter'),
-        'calculation' => 'sum',
-        'order_by' => 'annotation_calculation desc',
-        'full_view' => false,
-);
-
-
-$content = elgg_list_entities_from_annotation_calculation($options);
 
 $title = elgg_echo('videos:mostviewed');
+elgg_push_breadcrumb($title);
+elgg_register_title_button('add', 'object', 'videos');
 
-$body = elgg_view_layout('default', array(
-	'filter_context' => 'Most Viewed',
+$content = elgg_list_entities([
+	'type' => 'object',
+	'subtype' => 'videos',
+	'limit' => 10,
+	'full_view' => false,
+	'no_results' => elgg_echo('videos:none'),
+	// Rank existing views_counter annotations, when available.
+	'annotation_names' => 'views_counter',
+	'annotation_sort_by_calculation' => 'sum',
+	'annotation_sort_by_direction' => 'DESC',
+]);
+
+echo elgg_view_page($title, [
 	'content' => $content,
-	'title' => $title,
-	'filter_override' => elgg_view('videos/nav', array('selected' => $vars['page'])),
+	'filter' => elgg_view('videos/nav', ['selected' => 'mostviewed']),
 	'sidebar' => elgg_view('videos/sidebar'),
-));
-
-echo elgg_view_page($title, $body);
+]);

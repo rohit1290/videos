@@ -1,7 +1,8 @@
-Put this in a mod/videos directory in your Elgg install.
+Install the plugin in the mod/videos directory of your Elgg installation.
+Enable it and configure its settings in the administration panel.
 
-Enable the plugin and fill in the plugin settings in admin panel.
+The plugin embeds videos from supported providers using their video URLs.
+To enable YouTube search, enter a key for a Google project with the YouTube
+Data API enabled. YouTube playlist import is retired.
 
-You need to have a google API developer account and have Youtube API enabled in order to use playlists and the Youtube search facility.
-
-Sharing native video is supported in files. The video plugin supports a number of native video formats, but not all.
+Use Elgg's Files plugin for direct video uploads.

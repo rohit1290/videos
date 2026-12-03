@@ -1,109 +1,78 @@
 <?php
+
 return [
-	'collection:object:videos' => "Videos",
-	'videos' => "Videos",
-	'add:object:videos' => "Add video",
-	'edit:object:videos' => "Edit video",
-	'videos:add' => "Add video",
-	'videos:user' => "%s's videos",
-	'videos:embed' => "Embed video",
-	'videos:embedurl' => "Enter video URL",
-	'videos:edit' => "Edit video",
+	'collection:object:videos' => 'Videos',
+	'collection:object:videos:group' => 'Group videos',
+	'collection:object:videos:friends' => 'Videos from friends',
+	'item:object:videos' => 'Videos',
+	'add:object:videos' => 'Add video',
+	'edit:object:videos' => 'Edit video',
+	'groups:tool:videos' => 'Enable group videos',
+	'videos' => 'Videos',
+	'videos:add' => 'Add video',
+	'videos:embedurl' => 'Video URL',
 	'videos:owner' => "%s's videos",
-	'videos:owner:none' => "%s has not published any videos",
-	'videos:mine' => "My videos",
-	'videos:friends' => "Friends videos",
-	'videos:user:friends' => "Videos from friends",
-	'videos:everyone' => "All site videos",
-	'videos:all' => "All",
-	'videos:this:group' => "Videos in %s",
-	'videos:morevideos' => "More videos",
-	'videos:more' => "More",
-	'videos:with' => "Share with",
-	'videos:new' => "A new video",
-	'videos:via' => "via videos",
-	'videos:none' => 'No videos',
-	
-	
-	'videos:featured' => "Featured videos",
-	'videos:youtube' => "Search Results",
-	'videos:toggle:feature' => "Feature",
-	'videos:mostviewed' => "Most viewed videos",
-	'videos:popular' => "Most appreciated videos",
-	'videos:toggle:unfeature' => "Unfeature",
-	'videos:title:featured' => 'Featured videos',
-	
-	// actions
-	'videos:action:toggle_metadata:error' => "An unknown error occured while editing the entity, please try agian",
-	'videos:action:toggle_metadata:success' => "The feature video toggle was successful",
-	
-	'videos:delete:confirm' => "Are you sure you want to delete this video?",
-	
+	'videos:friends' => 'Videos from friends',
+	'videos:everyone' => 'All site videos',
+	'videos:this:group' => 'Videos in %s',
+	'videos:more' => 'More videos',
+	'videos:none' => 'No videos to display.',
+	'videos:featured' => 'Featured videos',
+	'videos:youtube' => 'YouTube search results',
+	'videos:mostviewed' => 'Most viewed videos',
+	'videos:popular' => 'Most liked videos',
+	'videos:toggle:feature' => 'Feature',
+	'videos:toggle:unfeature' => 'Unfeature',
+	'videos:group' => 'Group videos',
+	'videos:player' => 'Video player',
+	'videos:open:original' => 'Open the original video',
+	'videos:comments:count' => 'Comments (%s)',
 	'videos:numbertodisplay' => 'Number of videos to display',
-	
-	'videos:shared' => "videos shared",
-	'videos:recent' => "Recent videos",
-	
-	'videos:river:created' => 'added video %s',
-	'videos:river:annotate' => 'a comment on this video',
-	'videos:river:item' => 'an item',
+	'videos:search' => 'Search YouTube videos',
+	'videos:search:limit' => 'Number of results (maximum 10)',
+	'videos:search:failed' => 'YouTube search is temporarily unavailable.',
+	'videos:search:none' => 'No YouTube videos found.',
+
+	// Actions
+	'videos:action:toggle_metadata:error' => 'The featured status could not be changed.',
+	'videos:action:toggle_metadata:success' => 'The featured status was updated.',
+
 	'river:commented:object:videos' => 'a video',
-	
 	'river:object:videos:create' => '%s added a video %s',
 	'river:comment:object:videos' => '%s commented on a video %s',
-	'videos:river:annotate' => 'a comment on this video',
-	'videos:river:item' => 'an item',
-	
-	
-	
-	'item:object:videos' => 'Videos',
-	
-	'videos:group' => 'Group videos',
-	'videos:enablevideos' => 'Enable group videos',
-	'videos:nogroup' => 'This group does not have any videos yet',
-	'videos:more' => 'More videos',
-	
-	'videos:no_title' => 'No title',
-	'videos:file' => 'Select the video file to upload',
-	
-	//Youtube
-	'youtube' => 'Youtube',
-	'youtube:playlist' => 'Your playlist on Youtube',
-	'youtube:playlist:tab' => 'Youtube Playlist',
-	'youtube:question1' => 'Do you want to view Youtube videos in content ?',
-	'youtube:question2' => 'In which context should we show the search e.g (videos,blog,thewire) ?',
-	'youtube:question3' => 'Put your Youtube developer key below, to enable search. A key can be requested at <a href="https://console.developers.google.com" target="_blank">Google developers</a>',
-	'youtube:question4' => 'Put your Client ID used for this app below',
-	'youtube:question5' => 'Put your Client Secret for this app below',
-	'youtube:question6' => 'Width of the Video in River view',
-	'youtube:question7' => 'Width of the Video in Summary view',
-	'youtube:question8' => 'Width of the Video in Full view',
-	'youtube:question9' => 'Width of the Video in Full view (Mobile)',
-	
+
+	// YouTube
+	'youtube:playlist' => 'Your YouTube playlist',
+	'youtube:playlist:unavailable' => 'YouTube playlist import is unavailable. You can still add videos using their URLs.',
+	'youtube:question1' => 'Embed video links in The Wire activity?',
+	'youtube:question2' => 'Additional contexts for YouTube search, separated by commas (for example, blog or thewire)',
+	'youtube:question3' => 'YouTube Data API key for search',
+	'videos:settings:video_width_river' => 'Video width in the activity feed (pixels)',
+	'videos:settings:video_width_summary' => 'Video width in summaries (pixels)',
+	'videos:settings:video_width_full' => 'Video width in the full view (pixels)',
+	'videos:settings:video_width_full_mob' => 'Video width on mobile devices (pixels)',
+
 	/**
 	* Widget
 	*/
 	'widgets:videos:name' => 'Videos',
-	'widgets:videos:description' => "Display your latest videos.",
-	
+	'widgets:videos:description' => 'Display your latest videos.',
+
 	/**
 	* Status messages
 	*/
-	
-	'videos:save:success' => "Your video was successfully saved.",
-	'videos:delete:success' => "Your video item was successfully deleted.",
-	
+	'videos:save:success' => 'Your video was saved.',
+	'videos:delete:success' => 'Your video was deleted.',
+
 	/**
 	* Error messages
 	*/
-	
-	'videos:save:failed' => "Your video could not be saved. Make sure you've entered a title and video url and then try again.",
-	'videos:delete:failed' => "Your video could not be deleted. Please try again.",
-	'videos:noembedurl' => 'Video URL empty',
+	'videos:save:failed' => 'Your video could not be saved. Check the title, video URL, and access level, then try again.',
+	'videos:delete:failed' => 'Your video could not be deleted.',
+
 	/**
 	* Temporary loading of Cash's Video languages
 	*/
-	'embedvideo:novideo' => 'No video',
-	'embedvideo:unrecognized' => 'Unrecognised video',
-	'embedvideo:parseerror' => 'Error processing the video',
+	'embedvideo:novideo' => 'No video URL is available.',
+	'embedvideo:unrecognized' => 'This video cannot be embedded.',
 ];
